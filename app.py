@@ -14,17 +14,14 @@ def main():
     if choice == 1:
         createUser()
     elif choice == 2:
-        name = str(input('Enter User Name : '))
-        password = str(input('Enter Your Password : '))
-        if password != '' and name != '':
-            userCheck(password,name)
+        login()
     else:
         print('Invalid choice ')
     
 def createUser():
     userName = input('Enter User Name :')
     emailId = input('Enter Email ID : ')
-    password = str(input('Enter your Password : '))
+    password = str(input('Enter new Password : '))
     confpassword = str(input('Confirm your Password : '))
 
     if password == confpassword:
@@ -32,9 +29,18 @@ def createUser():
             userDetails['name'].append(userName)
             userDetails['emailid'].append(emailId)
             userDetails['password'].append(password)
-            print('Account Created Succesfully !')
+            print('Account Created Succesfully ! \nPlease Login Here !')
+            login()
     else:
         print('Password Mismatch')
+
+def login():
+    name = str(input('Enter Login User Name : '))
+    password = str(input('Enter Login Password : '))
+    if password != '' and name != '':
+        userCheck(password,name)
+    else:
+        print('Password Cannot be empty')
 
 def userCheck(password,name):
     if password in userDetails.get('password'):
@@ -49,16 +55,19 @@ def userCheck(password,name):
         resetchoice = str(input('Forget Password! \nDo you want to reset password (y/n): '))
         if resetchoice == 'y':
             passwordReset()
+        else:
+            print('Thank you!')
         
 
 def passwordReset():
     resetpin = int(input('Enter the 4 digit code sent to you Mail ID : '))
     if resetpin == 1234:
-        newpassword = str(input('Enter a new password : '))
+        newpassword = str(input('Enter a new password to Reset : '))
         confirmpassword = str(input('Confirm your password : '))
         if newpassword == confirmpassword:
             userDetails['password'] = newpassword
-            print('Password changed succesfully! ')
+            print('Password changed succesfully!\nPlease Login with your new password ! ')
+            login()
         else:
             print('Password Mismatch')
     else:
