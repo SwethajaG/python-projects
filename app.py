@@ -5,9 +5,9 @@ userDetails = {'name':['swethaja'],
 
 
 def main():
-    print('*'*30)
+    print('*'*50)
     print('Welcome to Email Login Page')
-    print('*'*30)
+    print('*'*50)
     print('1.New Registration \n2.User Login ')
     choice = int(input('Enter Your Choice : '))
 
