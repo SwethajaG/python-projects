@@ -1,25 +1,23 @@
 userDetails = {'name':['swethaja'],
                 'emailid':['swethajagp@gmail.com'],
-                'password':['swetha@123']
+                'password':['swe']
             }
 
-
 def main():
-    print('*'*50)
+    print('*'*40)
     print('Welcome to Email Login Page')
-    print('*'*50)
+    print('*'*40)
+
     print('1.New Registration \n2.User Login ')
     choice = int(input('Enter Your Choice : '))
 
     if choice == 1:
         createUser()
-
     elif choice == 2:
         name = str(input('Enter User Name : '))
         password = str(input('Enter Your Password : '))
         if password != '' and name != '':
-            userCheck(password)
-
+            userCheck(password,name)
     else:
         print('Invalid choice ')
     
@@ -28,30 +26,33 @@ def createUser():
     emailId = input('Enter Email ID : ')
     password = str(input('Enter your Password : '))
     confpassword = str(input('Confirm your Password : '))
+
     if password == confpassword:
             print('User Created successfully')
             userDetails['name'].append(userName)
             userDetails['emailid'].append(emailId)
             userDetails['password'].append(password)
-            print(userDetails)
+            print('Account Created Succesfully !')
     else:
         print('Password Mismatch')
 
-def userCheck(password):
+def userCheck(password,name):
     if password in userDetails.get('password'):
         print('Login Successfully ! ')
-        print('*'*30)
+        print('*'*40)
+        print('Welcome to Home Page' , name)
+        print('*'*40)
     elif  password == '':
         print('Enter a Password ')
     else:
         print('Incorrect Password')
-        resetchoice = str(input('Do you want to reset password (y/n): '))
+        resetchoice = str(input('Forget Password! \nDo you want to reset password (y/n): '))
         if resetchoice == 'y':
             passwordReset()
         
 
 def passwordReset():
-    resetpin = int(input('Enter the digit code sent to you mailid : '))
+    resetpin = int(input('Enter the 4 digit code sent to you Mail ID : '))
     if resetpin == 1234:
         newpassword = str(input('Enter a new password : '))
         confirmpassword = str(input('Confirm your password : '))
